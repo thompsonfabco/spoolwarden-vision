@@ -195,7 +195,7 @@ Response `200`:
 
 ## Errors
 
-All errors: JSON body `{"error": {"code": "<code>", "message": "<one sentence, no owner data>"}}`.
+All errors: JSON body `{"error": {"code": "<code>", "message": "<one sentence, no personal data>"}}`.
 
 | HTTP | `error` | When | Kit behaviour |
 |---|---|---|---|
@@ -242,7 +242,7 @@ Disabled by default (`feedback_opt_in = false` in `service_config.xml`). When di
 - `GET /v1/feedback/bundle.zip` — Download the sanitized `.zip` archive locally for inspection or manual sharing.
 - `POST /v1/feedback/submit` — Package the queue into a `.zip` (`<= 25 MB`), POST it to the configured write-only Google Apps Script endpoint (`feedback_endpoint`), and clear the local queue upon `{"ok": true}`.
 
-## Module changes needed to meet this draft (current daemon vs contract)
+## Draft implementation requirements (status unverified)
 
 1. `/v1/health`: add `api_version`, `module_version`, `tiers`, `status: degraded`, `auth_required`, `limits`,
    `last_read_at`; keep the old `tier`/`gpu_available` keys for one release.
