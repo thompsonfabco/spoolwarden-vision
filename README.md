@@ -1,10 +1,10 @@
 # Spoolwarden Vision
 
-Local dual-tier (CPU ONNX Hybrid + GPU VLM) 3D printer filament spool and box label recognition service for **filament-kit** and **Spoolman**.
+Local recognition service for filament spool and box labels, used by Spoolwarden and Spoolman. Supports CPU (ONNX) and optional GPU (vision-language model) inference.
 
 Licensed under **GNU General Public License v3.0 (GPL-3.0-or-later)** — see [LICENSE](LICENSE) and [THIRD-PARTY.md](THIRD-PARTY.md).
 
-> **Important:** Recognition results are probabilistic estimates and must be reviewed and verified by the user before committing inventory records. This project is an independent open-source tool and is not affiliated with or endorsed by any filament manufacturer.
+> **Important:** Review recognition results before saving inventory records. This project is an independent open-source tool and is not affiliated with or endorsed by any filament manufacturer.
 
 ## Features
 
@@ -15,7 +15,7 @@ Licensed under **GNU General Public License v3.0 (GPL-3.0-or-later)** — see [L
 
 ## Training Data & Held-Out Accuracy
 
-Models were trained on a private corpus combining the project owner's own spool/box photos, public product/community photos, and algorithmically generated synthetic label renders. None of the training or evaluation photos are redistributed in this repository or in release assets.
+Models were trained on a private corpus combining spool and box photos supplied by the maintainer, public product/community photos, and algorithmically generated synthetic label renders. None of the training or evaluation photos are redistributed in this repository or in release assets.
 
 Evaluated on a held-out real-world test split (excluded from all training sets):
 
@@ -71,7 +71,7 @@ Release manifests (`SHA256SUMS`) are signed with RFC 8032 Ed25519 (`SHA256SUMS.s
 
 ## Training Feedback & Privacy
 
-- **Off by default:** Training feedback (`feedback-opt-in`) is disabled by default and requires explicit user opt-in.
+- **Off by default:** Enable `feedback-opt-in` to queue training feedback.
 - **No automatic uploads:** Corrections are queued locally in the external state folder (`SPOOLWARDEN_VISION_STATE_DIR`, e.g. `/var/lib/spoolwarden-vision`) and are only uploaded when the user explicitly clicks submit (`POST /v1/feedback/submit`).
 - **Sanitized contents:** Queued images are stripped of all EXIF, GPS, and APP metadata and resized to at most `1024px` on the longest side before being stored as `pending_feedback.xml` + JPEGs.
 - **Per-installation anonymous key:** On opt-in, the service generates an anonymous per-installation Ed25519 keypair (`install_ed25519.pem` / `install_ed25519.pub`) in the state folder to sign each submitted bundle alongside a lightweight SHA-256 Proof-of-Work.
