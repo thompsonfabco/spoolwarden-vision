@@ -72,9 +72,9 @@ Release manifests (`SHA256SUMS`) are signed with RFC 8032 Ed25519 (`SHA256SUMS.s
 ## Training Feedback & Privacy
 
 - **Off by default:** Enable `feedback-opt-in` to queue training feedback.
-- **No automatic uploads:** Corrections are queued locally in the external state folder (`SPOOLWARDEN_VISION_STATE_DIR`, e.g. `/var/lib/spoolwarden-vision`) and are only uploaded when the user explicitly clicks submit (`POST /v1/feedback/submit`).
+- **No automatic uploads:** Corrections are queued locally in the external state folder (`SPOOLWARDEN_VISION_STATE_DIR`, e.g. `/var/lib/spoolwarden-vision`) and are uploaded only after an explicit submission (`POST /v1/feedback/submit`).
 - **Sanitized contents:** Queued images are stripped of all EXIF, GPS, and APP metadata and resized to at most `1024px` on the longest side before being stored as `pending_feedback.xml` + JPEGs.
-- **Per-installation anonymous key:** On opt-in, the service generates an anonymous per-installation Ed25519 keypair (`install_ed25519.pem` / `install_ed25519.pub`) in the state folder to sign each submitted bundle alongside a lightweight SHA-256 Proof-of-Work.
+- **Per-installation signing key:** On opt-in, the service generates an unique per-installation Ed25519 key pair (`install_ed25519.pem` / `install_ed25519.pub`) in the state folder to sign each submitted bundle alongside a lightweight SHA-256 Proof-of-Work.
 - **Maintainer review:** Submitted bundles land in a write-only quarantine folder and are verified (signature, PoW, and ZIP shape) and reviewed by maintainers via `spoolwarden-vision ingest-feedback` (with `--drop-key` support) before training.
 
 ## Offline Training Tools (`data_engine/`)
