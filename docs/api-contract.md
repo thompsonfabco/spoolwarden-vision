@@ -1,13 +1,13 @@
 # spoolwarden-vision HTTP API contract, v1 (DRAFT)
 
-Status: draft for agreement with the filament-kit server builder. Nothing here is released.
-Owner: the `spoolwarden-vision` repo. The kit pins a compatible range; the module never changes v1 in a
+Status: draft specification. Implementation details and release compatibility require verification.
+Maintained in the `spoolwarden-vision` repository. The kit pins a compatible range; the module never changes v1 in a
 breaking way.
 
 ## Principles
 
-- **The module reads photos; the kit decides.** The module returns label readings in the kit's item shape. The
-  kit owns all post-processing in ONE function shared with its cloud reader: existing-filament match and the
+- **Recognition and post-processing.** The module returns label readings in the kit's item shape. The
+  kit owns all post-processing in one function shared with its cloud reader: existing-filament match and the
   values that win from it, `match` text, colour hex validation, `count` floor, product lines, the NFC tag rule,
   scale weight, order matching, the daily cap (cloud only). The module never sets `tag`, `scale`, `gross`,
   `match` or order fields.
@@ -32,7 +32,7 @@ breaking way.
 - Off by default. When the module is installed with a token (install option `--token-file`), every route except
   `GET /v1/health` requires `Authorization: Bearer <token>`. Missing or wrong token: `401 unauthorized`.
 - The kit stores the token in its secrets file, never in logs, backups of settings or status output.
-- `GET /v1/health` stays open so the kit can tell "reader down" from "token wrong"; it reveals no owner data.
+- `GET /v1/health` stays open so the kit can tell "reader down" from "token wrong"; it reveals no personal data.
 
 ## GET /v1/health
 
@@ -230,7 +230,7 @@ Kit maps transport failures (connection refused, timeout) to its existing `ReadE
 
 The module ships `tests/contract/` (planned) runnable against any running instance:
 `python -m pytest tests/contract --base-url http://127.0.0.1:7915 [--token-file PATH]`, using bundled synthetic
-images only (no owner or web photos). The kit's suite uses its own fake reader that satisfies the same tests.
+images only (no private or web-sourced photos). The kit's suite uses its own fake reader that satisfies the same tests.
 
 ## Opt-in Training Feedback Endpoints (`api_version: "1.1"`, additive)
 
